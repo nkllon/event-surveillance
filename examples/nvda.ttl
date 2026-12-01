@@ -1,0 +1,16 @@
+@prefix es: <https://nkllon.github.io/event-surveillance/v1#> .
+@prefix ex: <urn:nkllon:example:nvda:> .
+
+ex:nvda a es:SurveillanceSubject ; es:alias "NVIDIA", "NVDA" .
+ex:newsroom a es:Source ;
+    es:endpoint <https://nvidianews.nvidia.com/releases.xml> ;
+    es:adapter "rss" ;
+    es:minIntervalSeconds 900 .
+ex:watch a es:SurveillancePolicy ;
+    es:subject ex:nvda ; es:source ex:newsroom ; es:intervalSeconds 900 .
+ex:catalysts a es:MaterialityPolicy ;
+    es:topic "earnings", "financial results", "guidance", "export controls",
+        "export restrictions", "export license", "demand", "supply", "pricing",
+        "partnership", "production", "availability" .
+ex:updates a es:Subscription ;
+    es:surveillancePolicy ex:watch ; es:materialityPolicy ex:catalysts .

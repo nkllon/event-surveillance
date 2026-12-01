@@ -1,0 +1,53 @@
+@prefix es: <https://nkllon.github.io/event-surveillance/v1#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+es:Https a sh:NodeShape ; sh:nodeKind sh:IRI ; sh:pattern "^https://[^/?# ]+" .
+es:Text a sh:NodeShape ; sh:datatype xsd:string ; sh:pattern "\\S" .
+es:Seconds a sh:NodeShape ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 31536000 .
+es:Timestamp a sh:NodeShape ; sh:datatype xsd:dateTimeStamp .
+
+es:SubjectShape a sh:NodeShape ; sh:targetClass es:SurveillanceSubject ; sh:nodeKind sh:IRI ;
+    sh:property [ sh:path es:alias ; sh:minCount 1 ; sh:node es:Text ] .
+es:SourceShape a sh:NodeShape ; sh:targetClass es:Source ; sh:nodeKind sh:IRI ;
+    sh:property [ sh:path es:endpoint ; sh:minCount 1 ; sh:maxCount 1 ; sh:node es:Https ] .
+es:ConfiguredSourceShape a sh:NodeShape ; sh:node es:SourceShape ;
+    sh:property [ sh:path es:adapter ; sh:minCount 1 ; sh:maxCount 1 ; sh:node es:Text ] ;
+    sh:property [ sh:path es:minIntervalSeconds ; sh:minCount 1 ; sh:maxCount 1 ; sh:node es:Seconds ] .
+es:WatchShape a sh:NodeShape ; sh:targetClass es:SurveillancePolicy ; sh:nodeKind sh:IRI ;
+    sh:property [ sh:path es:source ; sh:minCount 1 ; sh:class es:Source ; sh:node es:ConfiguredSourceShape ] ;
+    sh:property [ sh:path es:subject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class es:SurveillanceSubject ] ;
+    sh:property [ sh:path es:intervalSeconds ; sh:minCount 1 ; sh:maxCount 1 ; sh:node es:Seconds ] .
+es:MaterialityShape a sh:NodeShape ; sh:targetClass es:MaterialityPolicy ; sh:nodeKind sh:IRI ;
+    sh:property [ sh:path es:topic ; sh:minCount 1 ; sh:node es:Text ] .
+es:SubscriptionShape a sh:NodeShape ; sh:targetClass es:Subscription ;
+    sh:pattern "^[A-Za-z][A-Za-z0-9+.-]*:[^ ]+" ; sh:nodeKind sh:IRI ;
+    sh:property [ sh:path es:surveillancePolicy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class es:SurveillancePolicy ] ;
+    sh:property [ sh:path es:materialityPolicy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class es:MaterialityPolicy ] .
+
+es:EventShape a sh:NodeShape ; sh:targetClass es:Event ; sh:nodeKind sh:IRI ;
+    sh:property [ sh:path es:article ; sh:minCount 1 ; sh:maxCount 1 ; sh:node es:Https ] .
+es:AgentShape a sh:NodeShape ; sh:targetClass es:AcquisitionAgent, es:AnalysisAgent ; sh:nodeKind sh:IRI ;
+    sh:property [ sh:path es:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:node es:Text ] .
+es:AcquisitionShape a sh:NodeShape ; sh:targetClass es:Acquisition ; sh:nodeKind sh:IRI ;
+    sh:property [ sh:path es:source ; sh:minCount 1 ; sh:maxCount 1 ; sh:class es:Source ] ;
+    sh:property [ sh:path prov:wasAssociatedWith ; sh:minCount 1 ; sh:maxCount 1 ; sh:class es:AcquisitionAgent ] ;
+    sh:property [ sh:path prov:endedAtTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:node es:Timestamp ] ;
+    sh:property [ sh:path es:payloadSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[a-f0-9]{64}$" ] .
+es:ObservationShape a sh:NodeShape ; sh:targetClass es:Observation ; sh:nodeKind sh:IRI ;
+    sh:property [ sh:path es:event ; sh:minCount 1 ; sh:maxCount 1 ; sh:class es:Event ] ;
+    sh:property [ sh:path prov:wasGeneratedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class es:Acquisition ] ;
+    sh:property [ sh:path es:title ; sh:minCount 1 ; sh:maxCount 1 ; sh:node es:Text ] ;
+    sh:property [ sh:path es:sourceItemId ; sh:minCount 1 ; sh:maxCount 1 ; sh:node es:Text ] ;
+    sh:property [ sh:path es:publishedAt ; sh:maxCount 1 ; sh:node es:Timestamp ] .
+es:NotificationShape a sh:NodeShape ; sh:targetClass es:Notification ; sh:nodeKind sh:IRI ;
+    sh:property [ sh:path es:subscription ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path es:event ; sh:minCount 1 ; sh:maxCount 1 ; sh:class es:Event  ] ;
+    sh:property [ sh:path es:observation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class es:Observation ] ;
+    sh:property [ sh:path ( es:observation es:event ) ; sh:equals es:event ] ;
+    sh:property [ sh:path es:topic ; sh:minCount 1 ; sh:node es:Text ] .
+es:AnalysisShape a sh:NodeShape ; sh:targetClass es:Analysis ; sh:nodeKind sh:IRI ;
+    sh:property [ sh:path prov:wasAttributedTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:class es:AnalysisAgent ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class es:Notification ] ;
+    sh:property [ sh:path es:assessment ; sh:minCount 1 ; sh:maxCount 1 ; sh:node es:Text ] .

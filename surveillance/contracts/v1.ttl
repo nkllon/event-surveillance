@@ -1,0 +1,43 @@
+@prefix es: <https://nkllon.github.io/event-surveillance/v1#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://nkllon.github.io/event-surveillance/v1> a owl:Ontology ;
+    rdfs:label "Nkllon Event Surveillance v1" ;
+    owl:versionInfo "1.0.0" .
+
+es:SurveillanceSubject a owl:Class .
+es:Source a owl:Class ; rdfs:subClassOf prov:Entity .
+es:SurveillancePolicy a owl:Class .
+es:MaterialityPolicy a owl:Class .
+es:Subscription a owl:Class .
+es:Observation a owl:Class ; rdfs:subClassOf prov:Entity .
+es:Event a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:comment "A canonical article locator groups observations. This identity makes no claim of semantic equivalence between different articles." .
+es:Acquisition a owl:Class ; rdfs:subClassOf prov:Activity .
+es:AcquisitionAgent a owl:Class ; rdfs:subClassOf prov:SoftwareAgent .
+es:AnalysisAgent a owl:Class ; rdfs:subClassOf prov:SoftwareAgent .
+es:Analysis a owl:Class ; rdfs:subClassOf prov:Entity .
+es:Notification a owl:Class ; rdfs:subClassOf prov:Entity .
+
+es:source a owl:ObjectProperty ; rdfs:range es:Source .
+es:endpoint a owl:ObjectProperty .
+es:subject a owl:ObjectProperty ; rdfs:range es:SurveillanceSubject .
+es:surveillancePolicy a owl:ObjectProperty ; rdfs:range es:SurveillancePolicy .
+es:materialityPolicy a owl:ObjectProperty ; rdfs:range es:MaterialityPolicy .
+es:event a owl:ObjectProperty ; rdfs:range es:Event .
+es:observation a owl:ObjectProperty ; rdfs:range es:Observation .
+es:subscription a owl:ObjectProperty .
+es:article a owl:ObjectProperty .
+es:adapter a owl:DatatypeProperty .
+es:minIntervalSeconds a owl:DatatypeProperty .
+es:intervalSeconds a owl:DatatypeProperty .
+es:alias a owl:DatatypeProperty .
+es:topic a owl:DatatypeProperty .
+es:label a owl:DatatypeProperty .
+es:title a owl:DatatypeProperty .
+es:publishedAt a owl:DatatypeProperty .
+es:sourceItemId a owl:DatatypeProperty .
+es:payloadSha256 a owl:DatatypeProperty .
+es:assessment a owl:DatatypeProperty .

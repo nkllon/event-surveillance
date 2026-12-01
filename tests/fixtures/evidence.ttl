@@ -1,0 +1,18 @@
+@prefix es: <https://nkllon.github.io/event-surveillance/v1#> .
+@prefix ex: <urn:example:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:source a es:Source ; es:endpoint <https://example.org/releases.xml> .
+ex:adapter a es:AcquisitionAgent ; es:label "Fixture adapter v1" .
+ex:fetch a es:Acquisition ; es:source ex:source ; prov:wasAssociatedWith ex:adapter ;
+    prov:endedAtTime "2026-12-01T18:00:00Z"^^xsd:dateTimeStamp ;
+    es:payloadSha256 "0000000000000000000000000000000000000000000000000000000000000000" .
+ex:event a es:Event ; es:article <https://example.org/article/1> .
+ex:observation a es:Observation ; es:event ex:event ; prov:wasGeneratedBy ex:fetch ;
+    es:title "NVIDIA publishes synthetic earnings fixture" ; es:sourceItemId "item-1" .
+ex:notification a es:Notification ; es:subscription ex:subscription ; es:event ex:event ;
+    es:observation ex:observation ; es:topic "earnings" .
+ex:analyzer a es:AnalysisAgent ; es:label "Fixture analyzer v1" .
+ex:analysis a es:Analysis ; prov:wasAttributedTo ex:analyzer ;
+    prov:wasDerivedFrom ex:notification ; es:assessment "A synthetic earnings release." .
