@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nkllon-event-surveillance"
+version = "0.1.0"
+description = "Scheduler-neutral public feed surveillance with provenance-bearing evidence"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = ["rdflib>=7.1,<8", "pyshacl>=0.30,<0.32", "defusedxml>=0.7,<0.8"]
+
+[project.scripts]
+event-surveillance = "surveillance.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["surveillance"]
+
+[tool.setuptools.package-data]
+surveillance = ["contracts/*.ttl"]

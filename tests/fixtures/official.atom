@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Synthetic official updates</title><id>urn:fixture:feed</id>
+<entry><id>urn:fixture:article</id><title>NVIDIA announces financial results</title><link rel="alternate" href="https://example.org/releases/1?edition=us"/><published>2026-12-01T17:00:00Z</published></entry>
+</feed>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0"><channel><title>Synthetic releases</title>
+<item><guid>earnings-1</guid><title>NVIDIA   announces financial results</title><link>https://example.org/releases/1?utm_source=rss&amp;edition=us#top</link><pubDate>Tue, 01 Dec 2026 10:00:00 -0700</pubDate></item>
+<item><guid>routine-2</guid><title>NVIDIA updates brand colors</title><link>https://example.org/releases/2</link></item>
+<item><guid>other-3</guid><title>Other Company announces earnings</title><link>https://example.org/releases/3</link></item>
+</channel></rss>
