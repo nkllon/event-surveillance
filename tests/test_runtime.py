@@ -3,6 +3,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 
 from rdflib import Graph, Literal, RDF, URIRef
@@ -155,7 +156,7 @@ class RuntimeTests(unittest.TestCase):
         graph.serialize(self.config, format="turtle")
         self.run_tick(feed, 1)
         self.assertNotIn("If-None-Match", feed.requests[-1][1])
-        with sqlite3.connect(self.state / "state.sqlite3") as db:
+        with closing(sqlite3.connect(self.state / "state.sqlite3")) as db, db:
             self.assertEqual(db.execute("SELECT count(*) FROM observations").fetchone()[0], 6)
         self.assertEqual(len(self.inbox()), 1)
 
@@ -190,7 +191,7 @@ class RuntimeTests(unittest.TestCase):
         self.run_tick(feed)
         [notice] = self.inbox()
         before = notice.stat()
-        with sqlite3.connect(self.state / "state.sqlite3") as db:
+        with closing(sqlite3.connect(self.state / "state.sqlite3")) as db, db:
             db.execute("UPDATE outbox SET delivered = 0")
         self.assertEqual(self.run_tick(feed, 1).delivered, 1)
         self.assertEqual(notice.stat().st_ino, before.st_ino)
